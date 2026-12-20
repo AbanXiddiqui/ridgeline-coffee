@@ -1,13 +1,18 @@
+// Pages hosts static files. Keep the Node API for full-stack installations.
+const demo = location.hostname.endsWith(".github.io")
+  ? await import("./demo.js")
+  : null;
 const $ = (id) => document.getElementById(id);
 const modal = document.querySelector("dialog");
 const money = (n) => "Rs. " + n.toLocaleString("en-US");
 let coffees = [],
   filter = "All",
   key = "";
-const read = (k) => JSON.parse(localStorage.getItem(k) || "[]");
+const read = (k) =>
+  JSON.parse(localStorage.getItem(demo ? "ridgeline." + k : k) || "[]");
 let bag = read("bag");
 const save = () => {
-  localStorage.setItem("bag", JSON.stringify(bag));
+  localStorage.setItem(demo ? "ridgeline.bag" : "bag", JSON.stringify(bag));
   $("bag").textContent = "Bag (" + bag.reduce((n, i) => n + i.qty, 0) + ")";
 };
 const escape = (s) =>
@@ -16,6 +21,7 @@ const escape = (s) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 async function api(path, data) {
+  if (demo) return demo.request(path, data);
   const r = await fetch("/api/" + path, {
     method: data ? "POST" : "GET",
     headers: {
@@ -158,7 +164,7 @@ function cart() {
         items: bag,
       });
       localStorage.setItem(
-        "orders",
+        demo ? "ridgeline.orders" : "orders",
         JSON.stringify([o.id, ...read("orders")].slice(0, 20)),
       );
       bag = [];
@@ -189,7 +195,21 @@ $("orders").onclick = async () => {
       "<p>No orders on this device yet.</p>",
   );
 };
+if (demo) {
+  $("staff").textContent = "Staff demo";
+  const banner = document.createElement("div");
+  banner.textContent =
+    "Demo store · Orders stay in this browser. No real purchases.";
+  banner.style.cssText =
+    "text-align:center;background:#133c30;color:#fff;padding:9px 12px;font-size:13px";
+  document.body.prepend(banner);
+}
 $("staff").onclick = () => {
+  if (demo) {
+    key = "demo";
+    show("Roastery queue", "Loading…");
+    return queue();
+  }
   show(
     "Roastery staff",
     '<form><label>Staff key<input type="password" name="secret" required></label><button class="primary">View orders</button></form>',

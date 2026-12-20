@@ -1,5 +1,9 @@
 # Ridgeline Coffee
 
+[Open the live demo](https://abanxiddiqui.github.io/ridgeline-coffee/)
+
+Try the bag and pickup flow, then open **Staff demo** in the footer to update stock or advance an order. No real payments or orders are submitted. Changes stay in this browser only. Use fictional data. The instructions below run the full Node.js and SQLite version locally.
+
 A sample Karachi roastery storefront and staff console. Built with JavaScript, Node.js 24 and SQLite. No dependency installation or external accounts required.
 
 ## Run
@@ -16,4 +20,4 @@ The server calculates totals in whole Pakistani rupees and decrements stock insi
 
 ## Scope
 
-Independent portfolio demo with fictional products and no payment processing or real pickup location. Runs on loopback. PORT and DB_FILE override port 3000 and coffee.sqlite. Tests use a separate in-memory database. Use a Node host with persistent disk, not GitHub Pages. Before public use add individual staff accounts, rate limiting, order abuse controls, backups and TLS. Space Grotesk font licensing is included in OFL.txt.
+Independent portfolio demo with fictional products and no payment processing or real pickup location. Runs on loopback. PORT and DB_FILE override port 3000 and coffee.sqlite. Tests use a separate in-memory database. The full server requires a Node host with persistent disk. Before public use add individual staff accounts, rate limiting, order abuse controls, backups and TLS. Space Grotesk font licensing is included in OFL.txt.
