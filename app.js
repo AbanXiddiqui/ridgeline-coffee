@@ -196,7 +196,6 @@ $("orders").onclick = async () => {
   );
 };
 if (demo) {
-  $("staff").textContent = "Staff demo";
   const banner = document.createElement("div");
   banner.textContent =
     "Demo store · Orders stay in this browser. No real purchases.";
@@ -204,22 +203,22 @@ if (demo) {
     "text-align:center;background:#133c30;color:#fff;padding:9px 12px;font-size:13px";
   document.body.prepend(banner);
 }
-$("staff").onclick = () => {
-  if (demo) {
-    key = "demo";
-    show("Roastery queue", "Loading…");
-    return queue();
-  }
-  show(
-    "Roastery staff",
-    '<form><label>Staff key<input type="password" name="secret" required></label><button class="primary">View orders</button></form>',
-  );
-  modal.querySelector("form").onsubmit = async (e) => {
-    e.preventDefault();
-    key = e.target.secret.value;
-    await queue();
+if (!demo) {
+  const staff = document.createElement("button");
+  staff.textContent = "Staff access";
+  document.querySelector("footer").append(staff);
+  staff.onclick = () => {
+    show(
+      "Roastery staff",
+      '<form><label>Staff key<input type="password" name="secret" required></label><button class="primary">View orders</button></form>',
+    );
+    modal.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault();
+      key = e.target.secret.value;
+      await queue();
+    };
   };
-};
+}
 async function queue() {
   const orders = await api("admin/orders");
   await load();

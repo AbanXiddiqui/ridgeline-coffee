@@ -60,20 +60,7 @@ export function request(path, body) {
     orders.unshift(order);
     return save(order);
   }
-  if (path === "admin/orders") return orders;
-  if (path === "admin/restock") {
-    const c = product(body.id);
-    c.stock += body.qty;
-    return save(c);
-  }
-  const order = orders.find((o) => o.id === (body?.id || path.split("/")[1]));
+  const order = orders.find((o) => "orders/" + o.id === path);
   if (!order) throw Error("Order not found");
-  if (path === "admin/advance") {
-    const next = stages[stages.indexOf(order.status) + 1];
-    if (!next || body.status !== order.status)
-      throw Error("Reopen the queue to refresh this order.");
-    order.status = next;
-    return save(order);
-  }
   return order;
 }

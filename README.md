@@ -2,7 +2,7 @@
 
 [Open the live demo](https://abanxiddiqui.github.io/ridgeline-coffee/)
 
-Try the bag and pickup flow, then open **Staff demo** in the footer to update stock or advance an order. No real payments or orders are submitted. Changes stay in this browser only. Use fictional data. The instructions below run the full Node.js and SQLite version locally.
+Choose a roast, customize the grind and place a sample pickup order. Open My orders to check the receipt. No real payments or orders are submitted. Changes stay in this browser only. Use fictional data. The instructions below run the full Node.js and SQLite version locally.
 
 A sample Karachi roastery storefront and staff console. Built with JavaScript, Node.js 24 and SQLite. No dependency installation or external accounts required.
 
