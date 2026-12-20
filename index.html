@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ridgeline • Coffee Roasters</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="#" class="logo"
+        ><svg width="43" height="33" viewBox="0 0 44 32">
+          <path
+            d="M2 29 17 5l7 11 6-8 13 21H2m9 0 10-16m-2 16 11-18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+          /></svg
+        >Ridgeline</a
+      >
+      <nav>
+        <a href="#shop">Shop</a><button id="orders">My orders</button
+        ><button id="bag">Bag (0)</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>KARACHI &nbsp; / &nbsp; SMALL BATCH COFFEE</small>
+          <h1>Find your<br />daily roast.</h1>
+          <a class="cta" href="#shop">Shop coffee &nbsp; ↓</a>
+        </div>
+        <svg
+          class="scene"
+          viewBox="0 0 860 400"
+          preserveAspectRatio="xMidYMax slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="hatch"
+              width="7"
+              height="7"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(38)"
+            >
+              <path stroke="#f6dfa4" stroke-width="2" d="M0 0V7" />
+            </pattern>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#f9da9e" />
+              <stop offset="1" stop-color="#ec8d54" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H860V400H0z" />
+          <circle cx="538" cy="151" r="103" fill="#ee5729" />
+          <path
+            fill="#c56c40"
+            d="M0 225 300 160 430 225 635 114 690 141 860 48V400H0"
+          />
+          <path fill="url(#hatch)" d="M380 325 635 114 690 141 860 48V400H0" />
+          <path
+            fill="#67806a"
+            d="M0 240 220 114 266 151 375 80 592 265 860 130V400H0"
+          />
+          <path
+            fill="url(#hatch)"
+            d="M375 80 592 265 350 304 440 201 404 205 430 179"
+          />
+          <path
+            fill="#285746"
+            d="M0 117 240 197 310 158 558 311 763 219 860 204V400H0"
+          />
+          <path fill="#133c30" d="M0 145 400 244 640 374 860 237V400H0" />
+          <g id="trees"></g>
+        </svg>
+      </section>
+      <section id="shop">
+        <div class="row">
+          <h2>Our coffees</h2>
+          <div id="filters"></div>
+        </div>
+        <div id="grid"></div>
+      </section>
+    </main>
+    <footer>
+      Ridgeline Coffee Roasters · Pickup in Karachi
+      <button id="staff">Staff access</button>
+    </footer>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="content"></div>
+      <p role="alert" id="error"></p>
+    </dialog>
+    <p id="notice" role="status"></p>
+  </body>
+</html>
